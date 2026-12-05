@@ -3,7 +3,7 @@ import { Award, Clock, Lightbulb, Wrench } from 'lucide-react';
 
 const stats = [
   { icon: Clock, value: '10+', label: 'Jaar 3D-printen' },
-  { icon: Award, value: '200+', label: 'Projecten, vooral 3D-print' },
+  { icon: Award, value: '200+', label: '3D-print- en maakprojecten' },
   { icon: Lightbulb, value: '100%', label: 'Maatwerk' },
   { icon: Wrench, value: '0.05mm', label: 'Precisie' },
 ];
@@ -87,10 +87,10 @@ export default function OverMij() {
               Van idee tot tastbaar product
             </h3>
             <p className="section-body mb-6">
-              Al meer dan 10 jaar ben ik actief in de wereld van 3D-printing en
-              productontwikkeling. Wat begon als een passie is uitgegroeid tot een
-              professionele service waarmee ik bedrijven en particulieren help hun
-              ideeën werkelijkheid te maken.
+              Al meer dan 10 jaar ben ik bezig met 3D-printen. In die tijd rondde ik
+              meer dan 200 projecten af: 3D-prints en ander maakwerk. Wat begon als
+              een passie is uitgegroeid tot een professionele service waarmee ik
+              bedrijven en particulieren help hun ideeën werkelijkheid te maken.
             </p>
             <p className="section-body mb-6">
               Mijn focus ligt op maatwerk en precisiewerk. Of het nu gaat om een
