@@ -88,7 +88,9 @@ export default function OverMij() {
             </h3>
             <p className="section-body mb-6">
               Al meer dan 10 jaar ben ik bezig met 3D-printen. In die tijd rondde ik
-              meer dan 200 projecten af: 3D-prints en ander maakwerk. Wat begon als
+              meer dan 200 projecten af: 3D-prints, maar ook laswerk,
+              nabewerking, vezelversterkte onderdelen, mallenbouw en het gieten van
+              metaal en kunststof. Wat begon als
               een passie is uitgegroeid tot een professionele service waarmee ik
               bedrijven en particulieren help hun ideeën werkelijkheid te maken.
             </p>
