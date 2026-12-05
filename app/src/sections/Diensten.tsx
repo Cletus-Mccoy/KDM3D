@@ -1,5 +1,5 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { Printer, PenTool, ClipboardCheck } from 'lucide-react';
+import { Printer, PenTool, ClipboardCheck, Layers } from 'lucide-react';
 
 const services = [
   {
@@ -22,6 +22,14 @@ const services = [
     title: 'Design validatie',
     desc: 'Voordat we printen controleer ik of je ontwerp technisch haalbaar is. Ik controleer op printbaarheid, structuur en functionaliteit om problemen vroegtijdig te voorkomen.',
     image: '/images/service-validate.webp',
+  },
+  {
+    icon: Layers,
+    number: '04',
+    title: 'Mallen, gieten en composiet',
+    desc: 'Mallenbouw, gieten van kunststof en metaal, vezelversterkte onderdelen, laswerk en nabewerking. Voor stukken die je niet zomaar kan printen of kopen.',
+    // TODO(content): replace with a photo of own mould or casting work.
+    image: '/images/service-print.webp',
   },
 ];
 
@@ -53,7 +61,7 @@ export default function Diensten() {
         <div
           ref={cardsRef}
           data-stagger
-          className="grid md:grid-cols-3 gap-8"
+          className="grid md:grid-cols-2 xl:grid-cols-4 gap-8"
         >
           {services.map((service) => (
             <div

@@ -30,7 +30,7 @@ export const pages: PageMeta[] = [
     path: '/maker',
     title: '3D-printen op maat in Rotselaar | Kadans Konsult',
     description:
-      '3D-printen op maat, hulp bij je ontwerp en controle op printbaarheid. Prototypes en onderdelen in PLA, PETG of resin, vanuit Rotselaar.',
+      '3D-printen op maat, mallen, gietwerk en composietonderdelen. Prototypes en wisselstukken, met hulp bij je ontwerp. Vanuit Rotselaar.',
     index: true,
   },
   {
