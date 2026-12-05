@@ -8,21 +8,21 @@ const services = [
     number: '01',
     title: 'Lean & Operational Excellence',
     desc: 'Verspilling opsporen en wegwerken op de vloer: OEE-verbetering, centerlining en procesoptimalisatie, onderbouwd met Lean Six Sigma Green Belt en Lean Just-in-Time.',
-    image: '/images/service-validate.jpg',
+    image: '/images/service-validate.webp',
   },
   {
     icon: Cpu,
     number: '02',
     title: 'Manufacturing & automatisering',
     desc: 'Procesautomatisering en reliability engineering voor productieomgevingen — van PLC-programmatie tot autonomous maintenance.',
-    image: '/images/service-design.jpg',
+    image: '/images/service-design.webp',
   },
   {
     icon: Rocket,
     number: '03',
     title: 'Rapid prototyping & productontwikkeling',
     desc: 'Van eerste idee tot werkend prototype, met hands-on ervaring in additive & subtractive manufacturing en CAD (Fusion 360).',
-    image: '/images/service-print.jpg',
+    image: '/images/service-print.webp',
   },
 ];
 
@@ -65,7 +65,10 @@ export default function ConsultingServices() {
               <div className="overflow-hidden">
                 <img
                   src={service.image}
-                  alt={service.title}
+                  alt=""
+                  width={960}
+                  height={701}
+                  loading="lazy"
                   className="service-card-image"
                 />
               </div>
@@ -87,6 +90,12 @@ export default function ConsultingServices() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <a href="#contact" className="hero-cta">
+            Bespreek je vraagstuk
+          </a>
         </div>
       </div>
     </section>

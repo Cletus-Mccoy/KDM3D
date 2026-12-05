@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import Navigation from '../sections/Navigation';
 import ConsultingHero from '../sections/consulting/ConsultingHero';
 import Manifesto from '../sections/Manifesto';
@@ -7,6 +6,8 @@ import ConsultingServices from '../sections/consulting/ConsultingServices';
 import Portfolio from '../sections/Portfolio';
 import Contact from '../sections/Contact';
 import Footer from '../sections/Footer';
+import PackageTeaser from '../sections/PackageTeaser';
+import { FORM_ID, PACKAGE_PUBLISHED } from '../site';
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -32,32 +33,25 @@ const footerLinkGroups = [
 ];
 
 export default function ConsultingPage() {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'KADANS KONSULT - Engineering Consulting';
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
-
   return (
     <div className="relative">
       <Navigation
         navLinks={navLinks}
         crossLink={{ label: '3D-Printservice →', to: '/maker' }}
       />
-      <main>
+      <main id="inhoud">
         <ConsultingHero />
         <Manifesto text="Denken in oplossingen, laag voor laag" />
         <ConsultingAbout />
         <ConsultingServices />
+        {PACKAGE_PUBLISHED && <PackageTeaser />}
         <Portfolio
           track="consulting"
           title="Consulting projecten"
           description="Een selectie van technische adviestrajecten en engineering-projecten."
         />
         <Contact
-          formId="mnjybgrr"
+          formId={FORM_ID}
           track="consulting"
           title="Laten we samenwerken"
           description="Heb je een technisch vraagstuk? Neem contact op voor een vrijblijvende intake. Ik reageer binnen 24 uur."

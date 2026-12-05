@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import Navigation from '../sections/Navigation';
 import Hero from '../sections/Hero';
 import Manifesto from '../sections/Manifesto';
@@ -7,6 +6,7 @@ import Diensten from '../sections/Diensten';
 import Portfolio from '../sections/Portfolio';
 import Contact from '../sections/Contact';
 import Footer from '../sections/Footer';
+import { FORM_ID } from '../site';
 
 const navLinks = [
   { label: 'Home', href: '#home' },
@@ -32,36 +32,28 @@ const footerLinkGroups = [
   {
     title: 'Materialen',
     links: [
-      { label: 'PLA', href: '#' },
-      { label: 'PETG', href: '#' },
-      { label: 'Resin', href: '#' },
-      { label: 'TPU (Flexibel)', href: '#' },
+      { label: 'PLA' },
+      { label: 'PETG' },
+      { label: 'Resin' },
+      { label: 'TPU (Flexibel)' },
     ],
   },
 ];
 
 export default function MakerPage() {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'KADANS KONSULT - 3D Printservice';
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
-
   return (
     <div className="relative">
       <Navigation
         navLinks={navLinks}
         crossLink={{ label: 'Engineering Consulting →', to: '/' }}
       />
-      <main>
+      <main id="inhoud">
         <Hero />
         <Manifesto />
         <OverMij />
         <Diensten />
         <Portfolio track="maker" />
-        <Contact formId="mnjybgrr" track="maker" />
+        <Contact formId={FORM_ID} track="maker" />
       </main>
       <Footer
         linkGroups={footerLinkGroups}

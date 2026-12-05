@@ -2,12 +2,15 @@ import { useState, useEffect, useRef } from 'react';
 import { useForm, ValidationError } from '@formspree/react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { Mail, MapPin, Send, Linkedin } from 'lucide-react';
+import { Link } from 'react-router';
+import { CONTACT_EMAIL } from '../site';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
 interface ContactProps {
   formId: string;
   /** Tags the inquiry so submissions are distinguishable by track in Formspree. */
-  track: 'maker' | 'consulting';
+  track: 'maker' | 'consulting' | 'server';
+  defaultSubject?: string;
   title?: string;
   description?: string;
 }
@@ -15,6 +18,7 @@ interface ContactProps {
 export default function Contact({
   formId,
   track,
+  defaultSubject,
   title = 'Laten we samenwerken',
   description = 'Heb je een project in gedachten? Neem contact op en we bespreken de mogelijkheden. Ik reageer binnen 24 uur.',
 }: ContactProps) {
@@ -57,9 +61,11 @@ export default function Contact({
 
         <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
           {/* Form */}
-          <div ref={formRef} className="lg:col-span-3">
+          <div ref={formRef} className="min-w-0 lg:col-span-3">
             <form ref={formElementRef} onSubmit={handleSubmit} className="space-y-6">
               <input type="hidden" name="track" value={track} />
+              {/* Honeypot: Formspree drops submissions that fill this in. */}
+              <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="contact-label" style={{ color: 'rgba(255,232,214,0.8)' }}>
@@ -69,6 +75,7 @@ export default function Contact({
                     id="name"
                     type="text"
                     name="name"
+                    autoComplete="name"
                     required
                     placeholder="Jouw naam"
                     className="contact-input"
@@ -89,6 +96,7 @@ export default function Contact({
                     id="email"
                     type="email"
                     name="email"
+                    autoComplete="email"
                     required
                     placeholder="jouw@email.be"
                     className="contact-input"
@@ -105,13 +113,13 @@ export default function Contact({
 
               <div>
                 <label htmlFor="subject" className="contact-label" style={{ color: 'rgba(255,232,214,0.8)' }}>
-                  Onderwerp
+                  Onderwerp (optioneel)
                 </label>
                 <input
                   id="subject"
                   type="text"
                   name="subject"
-                  required
+                  defaultValue={defaultSubject}
                   placeholder="Waar gaat je project over?"
                   className="contact-input"
                   style={{
@@ -145,6 +153,25 @@ export default function Contact({
                 <ValidationError field="message" errors={state.errors} />
               </div>
 
+              <p className="text-sm" style={{ color: 'rgba(255,232,214,0.75)' }}>
+                Ik gebruik je gegevens enkel om je vraag te beantwoorden. Het formulier wordt
+                verwerkt door Formspree. Lees de{' '}
+                <Link to="/privacy" className="text-link">
+                  privacyverklaring
+                </Link>
+                .
+              </p>
+
+              {state.errors && (
+                <p role="alert" className="text-sm" style={{ color: 'var(--color-orange)' }}>
+                  Verzenden is niet gelukt. Controleer de velden of mail naar{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
+                    {CONTACT_EMAIL}
+                  </a>
+                  .
+                </p>
+              )}
+
               <button
                 type="submit"
                 className="hero-cta w-full sm:w-auto justify-center"
@@ -157,22 +184,22 @@ export default function Contact({
           </div>
 
           {/* Contact Info */}
-          <div ref={infoRef} className="lg:col-span-2">
+          <div ref={infoRef} className="min-w-0 lg:col-span-2">
             <div className="space-y-8">
               <div>
-                <h4
+                <h3
                   className="font-bold text-lg mb-4"
                   style={{ color: 'var(--color-paper)' }}
                 >
                   Contactgegevens
-                </h4>
+                </h3>
                 <div className="space-y-4">
                   <a
                     href="mailto:kasper.daems@kadanskonsult.be"
                     className="flex items-center gap-3 group"
                   >
                     <div
-                      className="w-10 h-10 rounded-full flex items-center justify-center transition-colors"
+                      className="w-10 h-10 shrink-0 rounded-full flex items-center justify-center transition-colors"
                       style={{ backgroundColor: 'rgba(244,140,6,0.15)' }}
                     >
                       <Mail
@@ -181,7 +208,7 @@ export default function Contact({
                       />
                     </div>
                     <span
-                      className="group-hover:text-orange-400 transition-colors"
+                      className="min-w-0 break-all group-hover:text-orange-400 transition-colors"
                       style={{ color: 'rgba(255,232,214,0.8)' }}
                     >
                       kasper.daems@kadanskonsult.be
@@ -190,7 +217,7 @@ export default function Contact({
 
                   <div className="flex items-center gap-3">
                     <div
-                      className="w-10 h-10 rounded-full flex items-center justify-center"
+                      className="w-10 h-10 shrink-0 rounded-full flex items-center justify-center"
                       style={{ backgroundColor: 'rgba(244,140,6,0.15)' }}
                     >
                       <MapPin
@@ -206,12 +233,12 @@ export default function Contact({
               </div>
 
               <div>
-                <h4
+                <h3
                   className="font-bold text-lg mb-4"
                   style={{ color: 'var(--color-paper)' }}
                 >
                   Volg me
-                </h4>
+                </h3>
                 <div className="flex items-center gap-3">
                   <a
                     href="https://be.linkedin.com/in/kasper-daems-91b6a2132"
@@ -237,7 +264,7 @@ export default function Contact({
                   Reactietijd
                 </p>
                 <p style={{ color: 'rgba(255,232,214,0.7)' }}>
-                  Ik streven ernaar om binnen 24 uur te reageren op alle
+                  Ik streef ernaar om binnen 24 uur te reageren op alle
                   aanvragen.
                 </p>
               </div>

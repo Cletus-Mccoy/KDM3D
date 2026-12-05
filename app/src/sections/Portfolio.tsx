@@ -39,7 +39,7 @@ export default function Portfolio({
         <div
           ref={gridRef}
           data-stagger
-          className="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6"
+          className={`grid ${track === 'consulting' ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2'} lg:grid-cols-3 gap-4 lg:gap-6`}
         >
           {projects.map((project) => (
             <div

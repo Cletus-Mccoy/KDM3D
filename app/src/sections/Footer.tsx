@@ -1,8 +1,10 @@
 import { Link } from 'react-router';
+import { PACKAGE_PATH, PACKAGE_PUBLISHED } from '../site';
 
 interface FooterLinkGroup {
   title: string;
-  links: { label: string; href: string }[];
+  /** Without href the entry is plain text. */
+  links: { label: string; href?: string }[];
 }
 
 interface FooterProps {
@@ -13,7 +15,7 @@ interface FooterProps {
 
 export default function Footer({ linkGroups, crossLink, showPrintMetrics = false }: FooterProps) {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (href.startsWith('#')) {
+    if (href.startsWith('#') && href.length > 1) {
       e.preventDefault();
       document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
     }
@@ -30,34 +32,39 @@ export default function Footer({ linkGroups, crossLink, showPrintMetrics = false
       <div className="max-w-7xl mx-auto">
         {/* Top: Wordmark */}
         <div className="mb-16">
-          <h2
+          <p
+            aria-hidden="true"
             className="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tighter"
             style={{ color: 'var(--color-paper)', opacity: 0.15 }}
           >
             KADANS KONSULT
-          </h2>
+          </p>
         </div>
 
         {/* Middle: Links Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
           {linkGroups.map((group) => (
             <div key={group.title}>
-              <h4
+              <h2
                 className="font-bold text-sm mb-4"
                 style={{ color: 'var(--color-paper)' }}
               >
                 {group.title}
-              </h4>
+              </h2>
               <ul className="space-y-2">
                 {group.links.map((link) => (
                   <li key={link.label}>
-                    <a
-                      href={link.href}
-                      onClick={(e) => handleClick(e, link.href)}
-                      className="footer-link"
-                    >
-                      {link.label}
-                    </a>
+                    {link.href ? (
+                      <a
+                        href={link.href}
+                        onClick={(e) => handleClick(e, link.href!)}
+                        className="footer-link"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <span className="footer-link">{link.label}</span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -65,18 +72,18 @@ export default function Footer({ linkGroups, crossLink, showPrintMetrics = false
           ))}
 
           {/* Contact Column */}
-          <div>
-            <h4
+          <div className="col-span-2 md:col-span-1 min-w-0">
+            <h2
               className="font-bold text-sm mb-4"
               style={{ color: 'var(--color-paper)' }}
             >
               Contact
-            </h4>
+            </h2>
             <ul className="space-y-2">
               <li>
                 <a
                   href="mailto:kasper.daems@kadanskonsult.be"
-                  className="footer-link"
+                  className="footer-link break-words"
                 >
                   kasper.daems@kadanskonsult.be
                 </a>
@@ -87,6 +94,18 @@ export default function Footer({ linkGroups, crossLink, showPrintMetrics = false
               <li>
                 <Link to={crossLink.to} className="footer-link">
                   {crossLink.label}
+                </Link>
+              </li>
+              {PACKAGE_PUBLISHED && (
+                <li>
+                  <Link to={PACKAGE_PATH} className="footer-link">
+                    Privé AI-server
+                  </Link>
+                </li>
+              )}
+              <li>
+                <Link to="/privacy" className="footer-link">
+                  Privacyverklaring
                 </Link>
               </li>
             </ul>
@@ -101,21 +120,21 @@ export default function Footer({ linkGroups, crossLink, showPrintMetrics = false
           <div className="flex flex-col sm:flex-row items-center gap-4">
             <p
               className="font-mono text-xs tracking-wider"
-              style={{ color: 'rgba(255,232,214,0.4)' }}
+              style={{ color: 'rgba(255,232,214,0.65)' }}
             >
               &copy; {new Date().getFullYear()} Kadans Konsult BV. Alle rechten voorbehouden.
               {' '}— BE 0803.578.880 — Bergenhof 54, 3111 Rotselaar
             </p>
             <p
               className="font-mono text-xs tracking-wider"
-              style={{ color: 'rgba(255,232,214,0.4)' }}
+              style={{ color: 'rgba(255,232,214,0.65)' }}
             >
               Made with ❤️ in Belgium by{' '}
               <a
                 href="https://truyens.pro"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-orange-400 transition-colors"
+                className="underline hover:text-orange-400 transition-colors"
                 style={{ color: 'rgba(255,232,214,0.6)' }}
               >
                 truyens.pro
@@ -123,7 +142,7 @@ export default function Footer({ linkGroups, crossLink, showPrintMetrics = false
             </p>
           </div>
           {showPrintMetrics && (
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
               <span className="tech-metrics">
                 LAYER HEIGHT: 0.12MM
               </span>

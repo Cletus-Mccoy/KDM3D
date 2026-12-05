@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { prefersReducedMotion } from '../../lib/motion';
 import { ArrowDown, Quote } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -16,7 +17,7 @@ export default function ConsultingHero() {
     const bg = bgRef.current;
     const overlay = overlayRef.current;
     const content = contentRef.current;
-    if (!section || !bg || !overlay || !content) return;
+    if (!section || !bg || !overlay || !content || prefersReducedMotion()) return;
 
     const scrollTl = gsap.timeline({
       scrollTrigger: {
@@ -31,34 +32,8 @@ export default function ConsultingHero() {
     scrollTl.to(overlay, { opacity: 0.6, ease: 'none' }, 0);
     scrollTl.to(content, { y: -80, opacity: 0.3, ease: 'none' }, 0);
 
-    const entranceTl = gsap.timeline({ delay: 0.3 });
-    entranceTl.fromTo(
-      '.hero-title-line',
-      { y: 100, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1.2, ease: 'power3.out', stagger: 0.15 }
-    );
-    entranceTl.fromTo(
-      '.hero-tagline',
-      { y: 30, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out' },
-      '-=0.5'
-    );
-    entranceTl.fromTo(
-      '.hero-cta',
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' },
-      '-=0.3'
-    );
-    entranceTl.fromTo(
-      '.scroll-indicator',
-      { opacity: 0 },
-      { opacity: 1, duration: 0.5 },
-      '-=0.2'
-    );
-
     return () => {
       scrollTl.kill();
-      entranceTl.kill();
     };
   }, []);
 
@@ -81,8 +56,12 @@ export default function ConsultingHero() {
             Onafhankelijk technisch advies, van concept tot productie
           </p>
         </div>
+        <p className="mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-white/85">
+          Procesverbetering, automatisering en prototyping voor productieomgevingen —
+          door Kasper Daems, vanuit Rotselaar, in heel Vlaanderen.
+        </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8 hero-cta">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
           <a
             href="#contact"
             onClick={(e) => {
