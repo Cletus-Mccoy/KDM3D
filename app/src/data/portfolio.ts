@@ -62,7 +62,7 @@ export const portfolioItems: PortfolioItem[] = [
   },
   // TODO(content): enrich with real project specifics (scope, results, photos) per engagement.
   {
-    title: 'AluSense — Reliability Engineering',
+    title: 'Aluminium — Reliability Engineering',
     category: 'Project & Reliability Engineer',
     track: 'consulting',
     image: '/images/service-validate.webp',
@@ -70,7 +70,7 @@ export const portfolioItems: PortfolioItem[] = [
     placeholder: true,
   },
   {
-    title: 'Stellantis e-Transmissions — Geartrain productie',
+    title: 'Automotive — Geartrain productie',
     category: 'Process & Manufacturing Engineer',
     track: 'consulting',
     image: '/images/service-design.webp',
@@ -78,8 +78,8 @@ export const portfolioItems: PortfolioItem[] = [
     placeholder: true,
   },
   {
-    title: 'Ontex — OEE & Lean Manufacturing',
-    category: 'Process Engineer (via Ausy Belgium)',
+    title: 'FMCG — OEE & Lean Manufacturing',
+    category: 'Process Engineer',
     track: 'consulting',
     image: '/images/portfolio-4.webp',
     ratio: '16/9',

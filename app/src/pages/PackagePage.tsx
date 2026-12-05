@@ -28,9 +28,9 @@ const care = [
 
 const steps = [
   ['Intake', 'Wat wil je doen, met hoeveel mensen en met welke gegevens?'],
-  ['Voorstel', 'Je krijgt een voorstel met de benodigde hardware, de aanpak en de prijs.'],
+  ['Voorstel', 'Je krijgt een voorstel met de benodigde hardware, de aanpak en een vaste prijs of een afspraak in regie.'],
   ['Installatie', 'Ik zet de server op, test de back-ups en leg je team uit hoe het werkt.'],
-  ['Onderhoud', 'Daarna hou ik de server maandelijks bij.'],
+  ['Onderhoud', 'Als je dat wil, hou ik de server daarna bij.'],
 ];
 
 const faq = [
@@ -51,18 +51,6 @@ const faq = [
     'De hardware en je gegevens blijven van jou. Je krijgt de documentatie zodat jij of iemand anders het beheer kan overnemen.',
   ],
 ];
-
-function Price({ title, unit }: { title: string; unit: string }) {
-  return (
-    <div className="rounded-lg bg-white p-8 text-center">
-      <h3 className="text-lg font-bold mb-3">{title}</h3>
-      <p className="text-3xl font-bold mb-1">
-        {PACKAGE_PUBLISHED ? 'Op aanvraag' : '€ [PLAATSHOUDER]'}
-      </p>
-      <p className="section-body mx-auto">{unit}</p>
-    </div>
-  );
-}
 
 function List({ title, items }: { title: string; items: string[] }) {
   return (
@@ -92,7 +80,7 @@ export default function PackagePage() {
           <h1 className="section-title">Je eigen AI- en kantoorserver, in huis</h1>
           <p className="text-lg leading-relaxed mb-8 text-white/80">
             Ik installeer een privé AI-assistent en kantooromgeving op hardware die van jou is, en
-            hou ze daarna bij. Eén installatie, plus een maandelijkse onderhoudsbijdrage.
+            hou ze daarna bij. Daarna onderhoud als je dat wil.
           </p>
           <a href="#contact" className="hero-cta">
             Vraag een intake aan
@@ -116,7 +104,7 @@ export default function PackagePage() {
           <h2 className="text-3xl font-bold mb-8 text-center">Wat zit erin?</h2>
           <div className="grid md:grid-cols-2 gap-8">
             <List title="Installatie (eenmalig)" items={installation} />
-            <List title="Onderhoud (maandelijks)" items={care} />
+            <List title="Onderhoud (optioneel)" items={care} />
           </div>
           <p className="section-body mx-auto mt-6 text-center">
             Niet inbegrepen: de hardware zelf, eventuele licenties van derden, elektriciteit en
@@ -142,10 +130,14 @@ export default function PackagePage() {
       <section id="prijs" className="section-paper" style={pad}>
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold mb-8 text-center">Prijs</h2>
-          <div className="grid sm:grid-cols-2 gap-8">
-            <Price title="Installatie" unit="eenmalig, excl. btw en hardware" />
-            <Price title="Onderhoud" unit="per maand, excl. btw" />
-          </div>
+          <p className="section-body mx-auto mb-4 text-center">
+            De intake is gratis. Daarna kies je tussen een vaste prijs voor een afgesproken
+            omvang, of werken in regie, waarbij je de gepresteerde tijd betaalt.
+          </p>
+          <p className="section-body mx-auto text-center">
+            Onderhoud spreken we op dezelfde manier af. Hardware en licenties van derden komen
+            daar bovenop.
+          </p>
         </div>
       </section>
 
@@ -166,7 +158,7 @@ export default function PackagePage() {
         track="server"
         defaultSubject="Privé AI- en kantoorserver"
         title="Benieuwd of dit bij je past?"
-        description="Vertel kort met hoeveel mensen je werkt en wat je met de server wil doen. De intake is vrijblijvend."
+        description="Vertel kort met hoeveel mensen je werkt en wat je met de server wil doen. De intake is gratis en vrijblijvend."
       />
     </SubpageShell>
   );

@@ -12,8 +12,7 @@ export default function PackageTeaser() {
         <p className="section-label">Nieuw pakket</p>
         <h2 className="section-title">Je eigen AI- en kantoorserver, in huis</h2>
         <p className="text-lg leading-relaxed mb-8 text-white/80">
-          Een AI-assistent en kantooromgeving op hardware die van jou is: installatie plus
-          maandelijks onderhoud.
+          Een AI-assistent en kantooromgeving op hardware die van jou is: installatie, en onderhoud als je dat wil. De intake is gratis.
         </p>
         <Link to={PACKAGE_PATH} className="hero-cta">
           Bekijk het pakket

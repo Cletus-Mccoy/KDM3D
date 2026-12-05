@@ -2,7 +2,7 @@ import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { Award, Factory, Wrench } from 'lucide-react';
 
 const stats = [
-  { icon: Wrench, value: '3+', label: 'Jaar als zelfstandig consultant' },
+  { icon: Wrench, value: '5+', label: 'Jaar engineering-ervaring' },
   { icon: Factory, value: '4+', label: 'Industrieën (automotive, FMCG, aluminium, ...)' },
   { icon: Award, value: '3', label: 'Certificeringen (Scrum, Lean, Six Sigma)' },
 ];

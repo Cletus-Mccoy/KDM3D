@@ -37,7 +37,7 @@ export const pages: PageMeta[] = [
     path: PACKAGE_PATH,
     title: 'Privé AI- en kantoorserver op eigen hardware | Kadans Konsult',
     description:
-      'Installatie en maandelijks onderhoud van een eigen AI-assistent en kantooromgeving op hardware die van jou is.',
+      'Installatie en onderhoud van een eigen AI-assistent en kantooromgeving op hardware die van jou is.',
     index: PACKAGE_PUBLISHED,
   },
   {

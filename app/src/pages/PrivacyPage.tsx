@@ -1,7 +1,6 @@
 import SubpageShell from '../sections/SubpageShell';
 import { CONTACT_EMAIL } from '../site';
 
-// CONCEPT: the owner must fill in every [PLAATSHOUDER] and confirm the facts before deploy.
 const blocks: { title: string; text: string[] }[] = [
   {
     title: 'Wie is verantwoordelijk?',
@@ -19,20 +18,26 @@ const blocks: { title: string; text: string[] }[] = [
   {
     title: 'Wie verwerkt ze mee?',
     text: [
-      'Het formulier wordt verwerkt door Formspree, een dienstverlener in de Verenigde Staten. Waarborg voor die doorgifte: [PLAATSHOUDER — na te kijken in de verwerkersovereenkomst van Formspree].',
+      'Het formulier wordt verwerkt door Formspree, een dienstverlener in de Verenigde Staten. Wat je in het formulier invult, wordt dus ook buiten de Europese Economische Ruimte verwerkt. Meer daarover lees je in het privacybeleid van Formspree (formspree.io/legal/privacy-policy).',
       'De website loopt via Cloudflare, dat technische gegevens zoals je IP-adres verwerkt om de site te leveren en te beveiligen.',
-      'Mailverwerking: [PLAATSHOUDER — naam van de e-mailprovider].',
+      'Onze e-mail loopt via Google, dat gegevens ook buiten de Europese Economische Ruimte kan verwerken.',
       'Ik verkoop je gegevens niet.',
     ],
   },
   {
     title: 'Hoe lang bewaar ik ze?',
-    text: ['[PLAATSHOUDER — bewaartermijn, bijvoorbeeld een aantal maanden na het laatste contact]. Wordt je vraag een opdracht, dan gelden de wettelijke bewaartermijnen voor de boekhouding.'],
+    text: ['Vragen die niet tot een opdracht leiden, bewaar ik tot 12 maanden na het laatste contact. Wordt je vraag een opdracht, dan gelden de wettelijke bewaartermijnen voor de boekhouding.'],
   },
   {
     title: 'Cookies en meting',
     text: [
       'Deze website plaatst zelf geen cookies en gebruikt geen analyse- of advertentiediensten. Lettertypes en afbeeldingen komen van de website zelf.',
+    ],
+  },
+  {
+    title: 'Een beveiligingsprobleem melden',
+    text: [
+      `Zie je een kwetsbaarheid in deze website? Meld ze via ${CONTACT_EMAIL}. Geef me de kans om ze op te lossen voor je ze openbaar maakt.`,
     ],
   },
   {
