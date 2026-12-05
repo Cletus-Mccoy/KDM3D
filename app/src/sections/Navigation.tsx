@@ -11,9 +11,11 @@ interface NavigationProps {
   navLinks: NavLink[];
   /** Link to the other track (maker <-> consulting). */
   crossLink: { label: string; to: string };
+  /** Dark bar from the start, for pages without a dark hero. */
+  solid?: boolean;
 }
 
-export default function Navigation({ navLinks, crossLink }: NavigationProps) {
+export default function Navigation({ navLinks, crossLink, solid = false }: NavigationProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -39,6 +41,7 @@ export default function Navigation({ navLinks, crossLink }: NavigationProps) {
     );
 
     navLinks.forEach((link) => {
+      if (!link.href.startsWith('#')) return;
       const el = document.querySelector(link.href);
       if (el) observer.observe(el);
     });
@@ -48,8 +51,9 @@ export default function Navigation({ navLinks, crossLink }: NavigationProps) {
 
   const handleNavClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-      e.preventDefault();
       setMenuOpen(false);
+      if (!href.startsWith('#')) return;
+      e.preventDefault();
       const el = document.querySelector(href);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
@@ -59,11 +63,17 @@ export default function Navigation({ navLinks, crossLink }: NavigationProps) {
   );
 
   return (
-    <nav className={`nav-fixed ${scrolled ? 'scrolled' : ''}`}>
+    <nav
+      aria-label="Hoofdnavigatie"
+      className={`nav-fixed ${solid || scrolled || menuOpen ? 'scrolled' : ''}`}
+    >
+      <a href="#inhoud" className="skip-link">
+        Naar de inhoud
+      </a>
       <div className="flex items-center justify-between max-w-7xl mx-auto">
         <a
-          href="#home"
-          onClick={(e) => handleNavClick(e, '#home')}
+          href={navLinks[0].href}
+          onClick={(e) => handleNavClick(e, navLinks[0].href)}
           className="flex items-center gap-2"
         >
           <span
@@ -81,7 +91,7 @@ export default function Navigation({ navLinks, crossLink }: NavigationProps) {
               key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className={`nav-link ${activeSection === link.href.slice(1) ? 'active' : ''}`}
+              className={`nav-link ${!solid && activeSection === link.href.slice(1) ? 'active' : ''}`}
             >
               {link.label}
             </a>
@@ -93,7 +103,9 @@ export default function Navigation({ navLinks, crossLink }: NavigationProps) {
 
         {/* Mobile Hamburger */}
         <button
-          className="md:hidden"
+          type="button"
+          className="md:hidden p-2 -mr-2"
+          aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Menu"
         >

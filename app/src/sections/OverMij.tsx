@@ -59,7 +59,10 @@ export default function OverMij() {
           <div ref={imageRef}>
             <div className="relative overflow-hidden rounded-lg">
               <img
-                src="/images/about-kasper.jpg"
+                src="/images/about-kasper.webp"
+                width={800}
+                height={1096}
+                loading="lazy"
                 alt="Kasper Daems bij zijn 3D printer"
                 className="w-full aspect-[3/4] object-cover"
               />
@@ -87,7 +90,7 @@ export default function OverMij() {
               Al meer dan 5 jaar ben ik actief in de wereld van 3D-printing en
               productontwikkeling. Wat begon als een passie is uitgegroeid tot een
               professionele service waarmee ik bedrijven en particulieren help hun
-              ideeen werkelijkheid te maken.
+              ideeën werkelijkheid te maken.
             </p>
             <p className="section-body mb-6">
               Mijn focus ligt op maatwerk en precisiewerk. Of het nu gaat om een

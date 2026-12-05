@@ -56,7 +56,10 @@ export default function ConsultingAbout() {
           <div ref={imageRef}>
             <div className="relative overflow-hidden rounded-lg">
               <img
-                src="/images/about-kasper.jpg"
+                src="/images/about-kasper.webp"
+                width={800}
+                height={1096}
+                loading="lazy"
                 alt="Kasper Daems, engineering consultant"
                 className="w-full aspect-[3/4] object-cover"
               />

@@ -7,21 +7,21 @@ const services = [
     number: '01',
     title: '3D-printen op maat',
     desc: 'Van kleine precisie-onderdelen tot middelgrote objecten. Ik print in verschillende materialen zoals PLA, PETG en resin, afhankelijk van jouw specifieke wensen en toepassing.',
-    image: '/images/service-print.jpg',
+    image: '/images/service-print.webp',
   },
   {
     icon: PenTool,
     number: '02',
     title: 'Design ondersteuning',
     desc: 'Heb je een idee maar nog geen 3D-model? Ik help je bij het uitwerken van je concept naar een printbaar ontwerp. Samen brengen we je visie tot leven.',
-    image: '/images/service-design.jpg',
+    image: '/images/service-design.webp',
   },
   {
     icon: ClipboardCheck,
     number: '03',
     title: 'Design validatie',
     desc: 'Voordat we printen controleer ik of je ontwerp technisch haalbaar is. Ik controleer op printbaarheid, structuur en functionaliteit om problemen vroegtijdig te voorkomen.',
-    image: '/images/service-validate.jpg',
+    image: '/images/service-validate.webp',
   },
 ];
 
@@ -64,7 +64,10 @@ export default function Diensten() {
               <div className="overflow-hidden">
                 <img
                   src={service.image}
-                  alt={service.title}
+                  alt=""
+                  width={960}
+                  height={701}
+                  loading="lazy"
                   className="service-card-image"
                 />
               </div>

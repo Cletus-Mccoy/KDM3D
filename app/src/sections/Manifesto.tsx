@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { prefersReducedMotion } from '../lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,12 +11,12 @@ interface ManifestoProps {
 
 export default function Manifesto({ text = 'We bouwen de toekomst, laag voor laag' }: ManifestoProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const textRef = useRef<HTMLHeadingElement>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     const text = textRef.current;
     const section = sectionRef.current;
-    if (!text || !section) return;
+    if (!text || !section || prefersReducedMotion()) return;
 
     gsap.fromTo(
       text,
@@ -48,7 +49,7 @@ export default function Manifesto({ text = 'We bouwen de toekomst, laag voor laa
     >
       <div className="max-w-5xl mx-auto text-center">
         <p className="section-label mb-8">Manifesto</p>
-        <h2
+        <p
           ref={textRef}
           className="cinematic-blur-text"
           style={{
@@ -61,7 +62,7 @@ export default function Manifesto({ text = 'We bouwen de toekomst, laag voor laa
           }}
         >
           {text}
-        </h2>
+        </p>
       </div>
     </section>
   );

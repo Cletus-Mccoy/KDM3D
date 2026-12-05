@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { prefersReducedMotion } from '../lib/motion';
 import { ArrowDown, Quote } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -16,7 +17,7 @@ export default function Hero() {
     const bg = bgRef.current;
     const overlay = overlayRef.current;
     const content = contentRef.current;
-    if (!section || !bg || !overlay || !content) return;
+    if (!section || !bg || !overlay || !content || prefersReducedMotion()) return;
 
     // Parallax scroll effect
     const scrollTl = gsap.timeline({
@@ -32,35 +33,8 @@ export default function Hero() {
     scrollTl.to(overlay, { opacity: 0.85, ease: 'none' }, 0);
     scrollTl.to(content, { y: -80, opacity: 0.3, ease: 'none' }, 0);
 
-    // Entrance animation
-    const entranceTl = gsap.timeline({ delay: 0.3 });
-    entranceTl.fromTo(
-      '.hero-title-line',
-      { y: 100, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1.2, ease: 'power3.out', stagger: 0.15 }
-    );
-    entranceTl.fromTo(
-      '.hero-tagline',
-      { y: 30, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out' },
-      '-=0.5'
-    );
-    entranceTl.fromTo(
-      '.hero-cta',
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' },
-      '-=0.3'
-    );
-    entranceTl.fromTo(
-      '.scroll-indicator',
-      { opacity: 0 },
-      { opacity: 1, duration: 0.5 },
-      '-=0.2'
-    );
-
     return () => {
       scrollTl.kill();
-      entranceTl.kill();
     };
   }, []);
 
@@ -77,23 +51,26 @@ export default function Hero() {
     >
       <img
         ref={bgRef}
-        src="/images/hero-bg.jpg"
-        alt="3D printer in action"
+        src="/images/hero-bg.webp"
+        width={960}
+        height={549}
+        fetchPriority="high"
+        alt=""
         className="hero-bg"
       />
       <div ref={overlayRef} className="hero-overlay" style={{ opacity: 0.4 }} />
 
       <div ref={contentRef} className="hero-content">
         <div className="overflow-hidden mb-2">
-          <h1 className="hero-title hero-title-line">KADANS KONSULT</h1>
+          <h1 className="hero-title hero-title-line">3D-printen op maat</h1>
         </div>
         <div className="overflow-hidden">
           <p className="hero-tagline hero-title-line">
-            Precision Crafted Layers
+            Prototypes en onderdelen, van idee tot print
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8 hero-cta">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
           <a
             href="#contact"
             onClick={(e) => {

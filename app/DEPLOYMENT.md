@@ -67,7 +67,7 @@ Geen environment variables nodig - Formspree endpoint is direct in de code.
 
 ## Troubleshooting
 
-**404 bij refresh**: De `_redirects` file zorgt ervoor dat alle routes naar `index.html` gaan.
+**Routes**: `npm run build` schrijft elke pagina als eigen HTML-bestand (`scripts/prerender.mjs`, metadata in `src/site.ts`), plus `404.html` en `sitemap.xml`. Er is geen catch-all rewrite meer. Een nieuwe pagina voeg je toe in `src/App.tsx` en `src/site.ts`.
 
 **Afbeeldingen laden niet**: Zorg dat alle images in de `public/images` folder staan.
 
